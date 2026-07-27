@@ -1,0 +1,197 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+@import "tailwindcss";
+
+
+/* =========================
+   Design Tokens (Premium Fintech Dark Theme)
+========================= */
+
+@theme {
+    --color-appbg: #020617;
+    --color-surface: #0f172a;
+    --color-surface-hover: #1e293b;
+    --color-line: #334155;
+    --color-brand: #9333ea;
+    --color-brand-2: #2563eb;
+    --color-ink: #ffffff;
+    --color-ink-muted: #94a3b8;
+}
+
+
+/* =========================
+   Global Reset
+========================= */
+
+* {
+    margin: 8px;
+    padding: 1px;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    font-family:
+        "Inter",
+        "Poppins",
+        Arial,
+        sans-serif;
+
+    background-color: #020617;
+
+    background-image:
+        radial-gradient(1200px 600px at 10% -10%, rgba(147, 51, 234, 0.12), transparent 60%),
+        radial-gradient(1000px 500px at 110% 10%, rgba(37, 99, 235, 0.10), transparent 60%);
+
+    background-attachment: fixed;
+
+    color: #e2e8f0;
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+
+/* Remove default button styles */
+
+button {
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+}
+
+
+/* Input styling */
+
+input,
+textarea,
+select {
+
+    font-family: inherit;
+    color-scheme: dark;
+
+}
+
+input::placeholder,
+textarea::placeholder {
+
+    color: #64748b;
+
+}
+
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+
+    width: 8px;
+    height: 8px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: #0f172a;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background: #334155;
+
+    border-radius: 10px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #475569;
+
+}
+
+
+
+/* =========================
+   Common Utility Classes
+========================= */
+
+@layer components {
+
+
+    .card {
+
+        @apply rounded-2xl bg-slate-900 border border-slate-800 shadow-lg shadow-black/20;
+
+    }
+
+
+    .primary-btn {
+
+        @apply rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 px-5 py-3 font-semibold text-white transition hover:brightness-110 shadow-lg shadow-purple-900/30;
+
+    }
+
+
+    .secondary-btn {
+
+        @apply rounded-xl border border-slate-700 px-5 py-3 font-semibold text-slate-300 transition hover:bg-slate-800;
+
+    }
+
+
+    .input-field {
+
+        @apply w-full rounded-xl border border-slate-700 bg-slate-800/60 px-4 py-3 text-white outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20;
+
+    }
+
+
+}
+
+
+/* =========================
+   Animation
+========================= */
+
+.fade-in {
+
+    animation: fadeIn 0.4s ease-in-out;
+
+}
+
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+
+    }
+
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}

@@ -1,0 +1,128 @@
+# ==============================
+# General OS Files
+# ==============================
+
+.DS_Store
+Thumbs.db
+
+
+# ==============================
+# IDE Files
+# ==============================
+
+.idea/
+*.iml
+.vscode/
+
+*.swp
+*.swo
+
+
+# ==============================
+# Java / Spring Boot Backend
+# ==============================
+
+backend/target/
+
+*.class
+
+*.jar
+*.war
+*.ear
+
+.mvn/wrapper/maven-wrapper.jar
+
+!**/src/main/**
+
+# Logs
+*.log
+
+
+# ==============================
+# Spring Boot Configuration
+# ==============================
+
+# Environment files
+backend/.env
+
+# Application secrets
+application-local.properties
+application-secret.properties
+
+
+# ==============================
+# Node / React Frontend
+# ==============================
+
+frontend/node_modules/
+
+frontend/dist/
+
+frontend/build/
+
+
+# npm logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+
+# ==============================
+# Environment Variables
+# ==============================
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+
+# ==============================
+# Database Files
+# ==============================
+
+*.sqlite
+*.db
+
+
+# ==============================
+# Temporary Files
+# ==============================
+
+*.tmp
+*.temp
+.cache/
+
+
+# ==============================
+# Coverage Reports
+# ==============================
+
+coverage/
+
+
+# ==============================
+# Uploads / Generated Files
+# ==============================
+
+uploads/
+storage/
+
+
+# ==============================
+# AI / API Secrets
+# ==============================
+
+*.key
+*.pem
+secrets/
+
+
+# ==============================
+# Screenshots (Optional)
+# Keep README screenshots
+# ==============================
+
+# Uncomment if you don't want to upload screenshots
+# screenshots/temp/

@@ -1,0 +1,7 @@
+target/
+.git
+.github/
+.idea/
+.mvn/wrapper/maven-wrapper.jar
+README.md
+*.log

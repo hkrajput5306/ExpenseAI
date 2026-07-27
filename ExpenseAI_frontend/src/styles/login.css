@@ -1,0 +1,407 @@
+/* =========================================================
+   ExpenseAI - Auth Pages
+   Compact Premium Dark Fintech Theme
+========================================================= */
+
+
+.login-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #020617;
+  overflow: hidden;
+  position: relative;
+  padding: 16px;
+}
+
+
+/* Background Glow */
+
+.glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  filter: blur(110px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+
+.glow-one {
+  background: #2563eb;
+  top: 10%;
+  left: 15%;
+  opacity: 0.28;
+}
+
+
+.glow-two {
+  background: #9333ea;
+  right: 12%;
+  bottom: 10%;
+  opacity: 0.25;
+}
+
+
+
+/* Card */
+
+.login-card {
+
+  width: 100%;
+  max-width: 390px;
+
+  padding: 28px;
+
+  border-radius: 22px;
+
+  background: rgba(15,23,42,0.72);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+  0 25px 60px rgba(0,0,0,.5);
+
+  color:white;
+
+  position:relative;
+
+  z-index:1;
+
+}
+
+
+
+/* Logo */
+
+.logo-box {
+
+  width:48px;
+  height:48px;
+
+  border-radius:14px;
+
+  margin:auto;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:linear-gradient(
+    135deg,
+    #9333ea,
+    #2563eb
+  );
+
+  box-shadow:
+  0 0 25px rgba(147,51,234,.45);
+
+}
+
+
+
+.login-card h1 {
+
+  text-align:center;
+
+  margin-top:12px;
+
+  font-size:26px;
+
+  font-weight:700;
+
+}
+
+
+
+.login-card h1 span {
+
+background:linear-gradient(
+135deg,
+#c084fc,
+#60a5fa
+);
+
+-webkit-background-clip:text;
+background-clip:text;
+
+color:transparent;
+
+}
+
+
+
+.subtitle {
+
+text-align:center;
+
+color:#94a3b8;
+
+font-size:13px;
+
+margin-top:5px;
+
+margin-bottom:20px;
+
+}
+
+
+
+
+label {
+
+font-size:11px;
+
+font-weight:600;
+
+letter-spacing:.06em;
+
+color:#94a3b8;
+
+display:block;
+
+margin-bottom:6px;
+
+}
+
+
+
+/* Inputs */
+
+
+.input-box {
+  height:42px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(30,41,59,.6);
+  border:1px solid #334155;
+  border-radius:12px;
+  padding:0 0px;   /* changed */
+  margin-bottom:15px;
+}
+
+
+
+.input-box:focus-within {
+
+border-color:#9333ea;
+
+box-shadow:
+0 0 0 3px rgba(147,51,234,.15);
+
+}
+
+
+.input-box input {
+
+background:none;
+
+border:none;
+
+outline:none;
+
+width:110%;
+
+color:white;
+
+font-size:14px;
+
+}
+
+
+
+/* Password */
+
+
+.password-wrapper button {
+
+position:absolute;
+
+right:10px;
+
+top:10px;
+
+background:none;
+
+border:none;
+
+color:#94a3b8;
+
+}
+
+
+
+/* Options */
+
+
+.options {
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+font-size:12px;
+
+margin:12px 0 16px;
+
+}
+
+
+
+.options label {
+
+display:flex;
+
+align-items:center;
+
+gap:6px;
+
+font-size:12px;
+
+font-weight:400;
+
+}
+
+
+
+.options button {
+
+background:none;
+
+border:none;
+
+color:#a78bfa;
+
+cursor:pointer;
+
+}
+
+
+
+/* Button */
+
+
+.login-btn {
+
+width:100%;
+
+height:42px;
+
+border-radius:12px;
+
+background:linear-gradient(
+135deg,
+#9333ea,
+#2563eb
+);
+
+
+border:none;
+
+color:white;
+
+font-weight:600;
+
+font-size:13px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:8px;
+
+
+box-shadow:
+0 10px 25px rgba(147,51,234,.3);
+
+}
+
+
+
+
+.divider {
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+margin:18px 0;
+
+font-size:11px;
+
+color:#64748b;
+
+}
+
+
+.divider span {
+
+height:1px;
+
+background:#334155;
+
+flex:1;
+
+}
+
+
+
+.register {
+
+text-align:center;
+
+font-size:13px;
+
+color:#94a3b8;
+
+}
+
+
+
+.register a {
+
+color:#a78bfa;
+
+font-weight:600;
+
+}
+
+
+
+.auth-footer {
+
+margin-top:14px;
+
+text-align:center;
+
+font-size:10px;
+
+color:#475569;
+
+line-height:1.5;
+
+}
+
+
+
+.error {
+
+font-size:11px;
+
+color:#f87171;
+
+margin-top:-8px;
+
+margin-bottom:10px;
+
+}
