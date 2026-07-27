@@ -14,286 +14,126 @@ import BudgetUsageChart from "../components/analytics/BudgetUsageChart";
 
 import "../styles/Dashboard.css";
 
-
 function Dashboard() {
 
-
     const [dashboard, setDashboard] = useState(null);
-
     const [loading, setLoading] = useState(true);
 
-
-    
-
-
     useEffect(() => {
-
         fetchDashboard();
-
     }, []);
-
-
-
-
-
 
     const fetchDashboard = async () => {
 
         try {
-    
+
             setLoading(true);
-    
+
             const response = await getDashboard();
-    
+
             console.log("DASHBOARD DATA:", response);
-    
+
             setDashboard(response);
-    
-        } catch(error) {
-    
+
+        } catch (error) {
+
             console.error(error);
-    
-            toast.error(
-                "Failed to load dashboard."
-            );
-    
+
+            toast.error("Failed to load dashboard.");
+
+            setDashboard(null);
+
         } finally {
-    
+
             setLoading(false);
-    
+
         }
-    
+
     };
 
-
-
-
-
-
-    if(loading){
-
+    if (loading) {
 
         return (
-
             <div className="dashboard-loader">
-
-
                 <div className="spinner"></div>
-
-
             </div>
-
         );
-
 
     }
 
+    if (!dashboard) {
 
+        return (
+            <div className="dashboard-loader">
+                <h2>Unable to load dashboard.</h2>
+                <p>Please try again later.</p>
+            </div>
+        );
 
-
-
-
-
+    }
 
     return (
 
         <div className="dashboard-container">
 
-
-
-            {/* Summary Cards */}
-
             <section className="dashboard-summary">
-
-
-                <SummaryCards
-
-                    dashboard={dashboard}
-
-                />
-
-
+                <SummaryCards dashboard={dashboard} />
             </section>
-
-
-
-
-
-
-
-
-
-            {/* Row 1 Charts */}
 
             <section className="dashboard-grid">
 
-
                 <div className="dashboard-card">
-
-
                     <MonthlyTrendChart
-
-                        data={
-                            dashboard.monthlyTrend
-                        }
-
+                        data={dashboard?.monthlyTrend ?? []}
                     />
-
-
                 </div>
 
-
-
-
-
-
                 <div className="dashboard-card">
-
-
                     <CategoryAnalytics
-
-                        data={
-                            dashboard.expenseCategoryBreakdown
-                        }
-
+                        data={dashboard?.expenseCategoryBreakdown ?? []}
                     />
-
-
                 </div>
-
 
             </section>
 
-
-
-
-
-
-
-
-
-            {/* Row 2 Charts */}
-
-
             <section className="dashboard-grid">
 
-
                 <div className="dashboard-card">
-
-
                     <IncomeSourceChart
-
-                        data={
-                            dashboard.incomeSourceBreakdown
-                        }
-
+                        data={dashboard?.incomeSourceBreakdown ?? []}
                     />
-
-
                 </div>
-
-
-
-
-
-
 
                 <div className="dashboard-card">
-
-
                     <BudgetUsageChart
-
-
-                        budget={
-                            dashboard.currentMonthBudget
-                        }
-
-
-                        remaining={
-                            dashboard.remainingBudget
-                        }
-
-
-                        percentage={
-                            dashboard.budgetUsagePercentage
-                        }
-
-
+                        budget={dashboard?.currentMonthBudget ?? 0}
+                        remaining={dashboard?.remainingBudget ?? 0}
+                        percentage={dashboard?.budgetUsagePercentage ?? 0}
                     />
-
-
                 </div>
 
-
             </section>
-
-
-
-
-
-
-
-
-
-            {/* Bottom Section */}
-
 
             <section className="dashboard-grid">
 
-
                 <div className="dashboard-card">
-
-
                     <RecentTransactions
-
-
-                        transactions={
-                            dashboard.recentTransactions
-                        }
-
-
+                        transactions={dashboard?.recentTransactions ?? []}
                     />
-
-
                 </div>
-
-
-
-
-
-
 
                 <div className="dashboard-card">
-
-
                     <AIRecommendationCard
-
-
-                        insights={
-                            dashboard.insights
-                        }
-
-
+                        insights={dashboard?.insights ?? []}
                     />
-
-
                 </div>
-
-
 
             </section>
-
-
-
-
-
 
         </div>
 
     );
 
 }
-
-
 
 export default Dashboard;
