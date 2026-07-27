@@ -1,12 +1,13 @@
 import axiosClient from "./axiosClient";
 
+const AI_URL = "/api/ai";
 
 export const askAI = async (question) => {
 
     const response = await axiosClient.post(
-        "/ai/chat",
+        `${AI_URL}/chat`,
         {
-            question
+            question,
         }
     );
 

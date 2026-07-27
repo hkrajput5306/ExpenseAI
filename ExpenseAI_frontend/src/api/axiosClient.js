@@ -32,17 +32,18 @@ axiosClient.interceptors.response.use(
         const status = error.response?.status;
         const url = error.config?.url || "";
 
-        // Redirect only for protected APIs.
-        // Never redirect for auth endpoints.
+        // Redirect only for protected APIs
+        // Never redirect for authentication APIs
         if (
             status === 401 &&
             !url.startsWith("/api/auth")
         ) {
+
             localStorage.removeItem(
                 import.meta.env.VITE_TOKEN_KEY
             );
 
-            window.location.href = "/login";
+            window.location.replace("/login");
         }
 
         return Promise.reject(error);

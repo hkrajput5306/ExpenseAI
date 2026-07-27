@@ -3,7 +3,6 @@ import axiosClient from "./axiosClient";
 const AUTH_URL = "/api/auth";
 
 export const registerUser = async (userData) => {
-
     const response = await axiosClient.post(
         `${AUTH_URL}/register`,
         userData
@@ -13,23 +12,10 @@ export const registerUser = async (userData) => {
 };
 
 export const loginUser = async (credentials) => {
+    const response = await axiosClient.post(
+        `${AUTH_URL}/login`,
+        credentials
+    );
 
-    try {
-
-        const response = await axiosClient.post(
-            `${AUTH_URL}/login`,
-            credentials
-        );
-
-        return response.data;
-
-    } catch(error) {
-
-        console.log(
-            "LOGIN API ERROR:",
-            error.response?.data
-        );
-
-        throw error;
-    }
+    return response.data;
 };
