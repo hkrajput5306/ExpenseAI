@@ -4,7 +4,7 @@ public enum IncomeCategory {
 
     SALARY,
 
-    FREELANCE,
+    FREELANCING,
 
     BUSINESS,
 
