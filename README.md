@@ -1,83 +1,81 @@
 # 💰 ExpenseAI
 
-<p align="center">
-
 <h3 align="center">
 AI Powered Personal Finance Assistant
 </h3>
 
 <p align="center">
-A modern full-stack personal finance management platform built using React, Spring Boot, PostgreSQL, JWT Authentication, Docker and Groq AI.
+A modern full-stack personal finance management platform built using React, Spring Boot, PostgreSQL, JWT Authentication, Docker, Docker Compose, and Groq AI.
 </p>
 
 ---
 
-## 🚀 Features
+# 🚀 Features
 
-### 🔐 Authentication
+## 🔐 Authentication
 
-- Secure Login & Registration
+- Secure User Registration & Login
 - JWT Authentication
 - Password Encryption
 - Protected Routes
 
 ---
 
-### 💸 Income Management
+## 💸 Income Management
 
 - Add Income
 - Update Income
 - Delete Income
-- Income Statistics
 - Income Categories
+- Income Statistics
 
 ---
 
-### 💳 Expense Management
+## 💳 Expense Management
 
 - Add Expenses
 - Update Expenses
 - Delete Expenses
 - Expense Categories
-- Monthly Expense Statistics
+- Monthly Expense Analytics
 
 ---
 
-### 🎯 Budget Management
+## 🎯 Budget Management
 
-- Monthly Budget
-- Budget Utilization
-- Remaining Budget
-- Budget Progress Tracking
+- Monthly Budget Planning
+- Budget Utilization Tracking
+- Remaining Budget Monitoring
+- Budget Progress Visualization
 
 ---
 
-### 📊 Analytics
+## 📊 Analytics
 
-- Income vs Expense Chart
+- Income vs Expense Analysis
 - Category-wise Expense Distribution
-- Budget Usage
-- Income Source Analysis
+- Budget Usage Analytics
+- Income Source Insights
 
 ---
 
-### 🤖 AI Assistant
+## 🤖 AI Financial Assistant
 
 Powered by **Groq AI**
 
-Supports intelligent queries like:
+Supports intelligent financial queries such as:
 
 - Analyze my spending
-- Where am I overspending?
-- Suggest financial goals
-- Create a monthly budget
-- Investment suggestions
+- Identify overspending
+- Suggest saving strategies
+- Generate monthly budgets
+- Provide financial recommendations
 
 ---
 
-## 🛠 Tech Stack
+# 🛠 Tech Stack
 
-### Frontend
+## Frontend
 
 - React.js
 - Vite
@@ -85,7 +83,7 @@ Supports intelligent queries like:
 - Axios
 - Recharts
 
-### Backend
+## Backend
 
 - Java
 - Spring Boot
@@ -93,18 +91,19 @@ Supports intelligent queries like:
 - JWT Authentication
 - REST APIs
 
-### Database
+## Database
 
 - PostgreSQL
 
-### AI
+## AI
 
 - Groq API
 
-### DevOps
+## DevOps
 
 - Docker
 - Docker Compose
+- Docker Hub
 
 ---
 
@@ -200,24 +199,83 @@ Frontend Chat
 ```text
 ExpenseAI
 │
-├── screenshots
 ├── ExpenseAI_backend
 ├── ExpenseAI_frontend
+├── screenshots
 ├── docker-compose.yml
 └── README.md
 ```
 
 ---
 
-# 🚀 Run with Docker
+# 🚀 Run with Docker (Recommended)
+
+## Prerequisites
+
+- Docker Desktop
+- Git
+
+## Clone the Repository
 
 ```bash
-docker compose up --build
+git clone https://github.com/hkrajput5306/ExpenseAI.git
+
+cd ExpenseAI
+```
+
+## Start the Application
+
+```bash
+docker compose up
+```
+
+Docker Compose will automatically:
+
+- Pull the backend image from Docker Hub
+- Pull the frontend image from Docker Hub
+- Pull the official PostgreSQL image
+- Create the required containers
+- Start the complete application
+
+No installation of Java, Maven, Node.js, npm, or PostgreSQL is required.
+
+---
+
+## Access the Application
+
+| Service | URL |
+|----------|-----|
+| Frontend | http://localhost:3000 |
+| Backend | http://localhost:8080 |
+| PostgreSQL | localhost:5433 |
+
+---
+
+## Stop the Application
+
+```bash
+docker compose down
 ```
 
 ---
 
-# 💻 Local Setup
+# 🐳 Docker Images
+
+Backend
+
+```text
+hemant05docker/expenseai-backend:latest
+```
+
+Frontend
+
+```text
+hemant05docker/expenseai-frontend:latest
+```
+
+---
+
+# 💻 Local Development (Without Docker)
 
 ## Backend
 
@@ -226,8 +284,6 @@ cd ExpenseAI_backend
 
 ./mvnw spring-boot:run
 ```
-
----
 
 ## Frontend
 
@@ -243,7 +299,7 @@ npm run dev
 
 # 🔑 Environment Variables
 
-```
+```text
 SPRING_DATASOURCE_URL=
 
 SPRING_DATASOURCE_USERNAME=
@@ -264,8 +320,8 @@ GROQ_API_KEY=
 - OCR Receipt Scanner
 - Export Reports
 - AI Budget Forecasting
-- Multi Currency Support
-- Mobile App
+- Multi-Currency Support
+- Mobile Application
 
 ---
 
@@ -273,9 +329,12 @@ GROQ_API_KEY=
 
 **Hemant Kumar**
 
-- GitHub: https://github.com/hkrajput5306
-- LinkedIn: https://www.linkedin.com/in/hemant-kumar-462114313
+GitHub  
+https://github.com/hkrajput5306
+
+LinkedIn  
+https://www.linkedin.com/in/hemant-kumar-462114313
 
 ---
 
-## ⭐ If you like this project, consider giving it a star.
+## ⭐ If you found this project useful, consider giving it a Star.
