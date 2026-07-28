@@ -4,9 +4,9 @@ services:
     container_name: expenseai-postgres
 
     environment:
-      POSTGRES_DB: expenseai
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgresql
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
 
     ports:
       - "5433:5432"
@@ -15,7 +15,7 @@ services:
       - postgres-data:/var/lib/postgresql/data
 
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d expenseai"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -24,7 +24,6 @@ services:
 
   backend:
     image: hemant05docker/expenseai-backend:latest
-
     container_name: expenseai-backend
 
     depends_on:
@@ -32,9 +31,11 @@ services:
         condition: service_healthy
 
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/expenseai
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgresql
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      GROQ_API_KEY: ${GROQ_API_KEY}
 
     ports:
       - "8080:8080"
@@ -43,7 +44,6 @@ services:
 
   frontend:
     image: hemant05docker/expenseai-frontend:latest
-
     container_name: expenseai-frontend
 
     depends_on:

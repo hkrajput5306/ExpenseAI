@@ -14,7 +14,6 @@ ExpenseAI_frontend/dist/
 
 # Environment
 .env
-.env.*
 
 # Logs
 *.log
