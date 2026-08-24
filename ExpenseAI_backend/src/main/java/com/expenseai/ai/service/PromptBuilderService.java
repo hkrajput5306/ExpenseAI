@@ -2,7 +2,6 @@ package com.expenseai.ai.service;
 
 import com.expenseai.ai.dto.FinancialSummary;
 import com.expenseai.ai.prompt.PromptTemplate;
-import com.expenseai.ai.util.AIConstants;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -26,7 +25,25 @@ public class PromptBuilderService {
                 question
         );
 
-        return AIConstants.SYSTEM_ROLE + "\n\n" + userPrompt;
-    }
+        String responseInstructions = """
 
+                IMPORTANT RESPONSE FORMAT:
+                Answer the user's question in ONE short, simple paragraph only.
+
+                Do NOT use:
+                - headings
+                - bullet points
+                - numbered lists
+                - tables
+                - checklists
+                - multiple sections
+                - markdown formatting
+
+                Write like a normal human conversation. Keep the answer between 50 and 100 words. Give only the most relevant information needed to answer the user's question. Do not provide detailed analysis, long explanations, multiple recommendations, or unnecessary calculations unless the user specifically asks for them.
+
+                The final response must be a single paragraph with no line breaks.
+                """;
+
+        return userPrompt + responseInstructions;
+    }
 }
