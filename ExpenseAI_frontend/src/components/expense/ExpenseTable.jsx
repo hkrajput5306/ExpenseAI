@@ -6,41 +6,56 @@ import {
 
 function ExpenseTable({
     expense = [],
-    loading,
+    loading = false,
     onEdit,
-    onDelete
+    onDelete,
+    showHeader = true
 }) {
 
     if (loading) {
         return (
-            <div className="box-border w-full max-w-full min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
+            <div className="box-border w-full max-w-full min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-10 text-center text-slate-400">
                 Loading expenses...
             </div>
         );
     }
 
     return (
-        <div className="w-full max-w-none min-w-0 rounded-2xl border border-slate-800 bg-slate-900">
+        <div
+            className={`box-border w-full max-w-full min-w-0 overflow-hidden ${
+                showHeader
+                    ? "rounded-2xl border border-slate-800 bg-slate-900"
+                    : ""
+            }`}
+        >
 
-            {/* Header */}
+            {/* Card Header */}
 
-            <div className="flex items-center justify-between border-b border-slate-800 px-6 py-5">
+            {showHeader && (
 
-                <div>
-                    <h2 className="text-xl font-bold text-white">
-                        This Month Expenses
-                    </h2>
+                <div className="flex items-center justify-between border-b border-slate-800 px-6 py-5">
 
-                    <p className="mt-1 text-sm text-slate-400">
-                        View and manage your transactions
-                    </p>
+                    <div>
+
+                        <h2 className="text-xl font-bold text-white">
+                            This Month Expenses
+                        </h2>
+
+                        <p className="mt-1 text-sm text-slate-400">
+                            View and manage your transactions
+                        </p>
+
+                    </div>
+
+                    <div className="rounded-xl bg-slate-800 px-4 py-2 text-sm text-slate-300">
+                        {expense.length} Records
+                    </div>
+
                 </div>
 
-                <div className="rounded-xl bg-slate-800 px-4 py-2 text-sm text-slate-300">
-                    {expense.length} Records
-                </div>
+            )}
 
-            </div>
+            {/* Empty State */}
 
             {expense.length === 0 ? (
 
@@ -69,40 +84,47 @@ function ExpenseTable({
                         {/* Table Headers */}
 
                         <thead>
+
                             <tr className="border-b border-slate-700 text-slate-400">
 
-                                <th className="px-3 py-5 text-left font-semibold">
+                                <th scope="col" className="px-3 py-5 text-left font-semibold">
+
                                     <div className="grid grid-cols-[40px_minmax(0,1fr)] items-center gap-3">
+
                                         <span aria-hidden="true"></span>
+
                                         <span>Title</span>
+
                                     </div>
+
                                 </th>
 
-                                <th className="px-3 py-5 text-left font-semibold">
+                                <th scope="col" className="px-3 py-5 text-left font-semibold">
                                     Category
                                 </th>
 
-                                <th className="px-3 py-5 text-left font-semibold">
+                                <th scope="col" className="px-3 py-5 text-left font-semibold">
                                     Amount
                                 </th>
 
-                                <th className="px-3 py-5 text-left font-semibold">
+                                <th scope="col" className="px-3 py-5 text-left font-semibold">
                                     Date
                                 </th>
 
-                                <th className="px-3 py-5 text-left font-semibold">
+                                <th scope="col" className="px-3 py-5 text-left font-semibold">
                                     Description
                                 </th>
 
-                                <th className="px-1 py-5 text-center font-semibold">
+                                <th scope="col" className="px-1 py-5 text-center font-semibold">
                                     Edit
                                 </th>
 
-                                <th className="px-1 py-5 text-center font-semibold">
+                                <th scope="col" className="px-1 py-5 text-center font-semibold">
                                     Delete
                                 </th>
 
                             </tr>
+
                         </thead>
 
                         {/* Table Body */}
@@ -141,7 +163,9 @@ function ExpenseTable({
                                     <td className="px-3 py-5 align-middle">
 
                                         <span className="inline-block max-w-full break-words rounded-full bg-purple-500/10 px-2 py-1 text-xs font-medium text-purple-400">
+
                                             {item.category}
+
                                         </span>
 
                                     </td>
@@ -149,7 +173,9 @@ function ExpenseTable({
                                     {/* Amount */}
 
                                     <td className="break-words px-3 py-5 align-middle font-bold text-red-400">
+
                                         ₹{item.amount}
+
                                     </td>
 
                                     {/* Date */}
@@ -157,7 +183,9 @@ function ExpenseTable({
                                     <td className="px-3 py-5 align-middle text-slate-300">
 
                                         {item.expenseDate
-                                            ? new Date(item.expenseDate).toLocaleDateString("en-IN", {
+                                            ? new Date(
+                                                item.expenseDate
+                                            ).toLocaleDateString("en-IN", {
                                                 day: "2-digit",
                                                 month: "short",
                                                 year: "numeric",
@@ -170,7 +198,9 @@ function ExpenseTable({
                                     {/* Description */}
 
                                     <td className="break-words px-3 py-5 align-middle text-slate-400">
+
                                         {item.description || "-"}
+
                                     </td>
 
                                     {/* Edit */}
@@ -184,7 +214,9 @@ function ExpenseTable({
                                             aria-label="Edit expense"
                                             className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 transition hover:bg-blue-500/20"
                                         >
+
                                             <Pencil size={17} />
+
                                         </button>
 
                                     </td>
@@ -200,7 +232,9 @@ function ExpenseTable({
                                             aria-label="Delete expense"
                                             className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-red-500/10 text-red-400 transition hover:bg-red-500/20"
                                         >
+
                                             <Trash2 size={17} />
+
                                         </button>
 
                                     </td>

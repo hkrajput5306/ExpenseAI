@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { Plus } from "lucide-react";
 
 import {
+    getAllExpenses,
     getCurrentMonthExpenses,
     createExpense,
     updateExpense,
@@ -12,18 +13,24 @@ import {
 import ExpenseCards from "../components/expense/ExpenseCards";
 import ExpenseTable from "../components/expense/ExpenseTable";
 import ExpenseForm from "../components/expense/ExpenseForm";
+import PreviousExpenses from "../components/expense/PreviousExpenses";
 
 function Expense() {
 
     const [expenseList, setExpenseList] = useState([]);
+    const [previousExpenses, setPreviousExpenses] = useState([]);
     const [loading, setLoading] = useState(true);
 
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [selectedExpense, setSelectedExpense] = useState(null);
 
     useEffect(() => {
+
         fetchExpenses();
+
     }, []);
+
+    // Fetch current and previous expenses
 
     const fetchExpenses = async () => {
 
@@ -31,14 +38,35 @@ function Expense() {
 
             setLoading(true);
 
-            const data = await getCurrentMonthExpenses();
+            const [currentData, allData] = await Promise.all([
+                getCurrentMonthExpenses(),
+                getAllExpenses()
+            ]);
 
-            setExpenseList(data);
+            setExpenseList(currentData);
+
+            // Identify current month
+
+            const now = new Date();
+
+            const currentMonth =
+                `${now.getFullYear()}-${String(
+                    now.getMonth() + 1
+                ).padStart(2, "0")}`;
+
+            // Filter completed months
+
+            const history = allData.filter(
+                (item) =>
+                    item.expenseDate &&
+                    item.expenseDate.slice(0, 7) < currentMonth
+            );
+
+            setPreviousExpenses(history);
 
         } catch (error) {
 
             console.error(error);
-
             toast.error("Failed to fetch expenses.");
 
         } finally {
@@ -48,6 +76,8 @@ function Expense() {
         }
 
     };
+
+    // Create expense
 
     const handleCreateExpense = async (formData) => {
 
@@ -64,12 +94,13 @@ function Expense() {
         } catch (error) {
 
             console.error(error);
-
             toast.error("Failed to add expense.");
 
         }
 
     };
+
+    // Update expense
 
     const handleUpdateExpense = async (formData) => {
 
@@ -80,7 +111,6 @@ function Expense() {
             toast.success("Expense updated successfully.");
 
             setSelectedExpense(null);
-
             setIsFormOpen(false);
 
             fetchExpenses();
@@ -88,12 +118,13 @@ function Expense() {
         } catch (error) {
 
             console.error(error);
-
             toast.error("Failed to update expense.");
 
         }
 
     };
+
+    // Delete expense
 
     const handleDeleteExpense = async (id) => {
 
@@ -114,33 +145,35 @@ function Expense() {
         } catch (error) {
 
             console.error(error);
-
             toast.error("Failed to delete expense.");
 
         }
 
     };
 
+    // Open create modal
+
     const openCreateModal = () => {
 
         setSelectedExpense(null);
-
         setIsFormOpen(true);
 
     };
+
+    // Open edit modal
 
     const openEditModal = (expense) => {
 
         setSelectedExpense(expense);
-
         setIsFormOpen(true);
 
     };
 
+    // Close modal
+
     const closeModal = () => {
 
         setSelectedExpense(null);
-
         setIsFormOpen(false);
 
     };
@@ -149,94 +182,75 @@ function Expense() {
 
         <div className="space-y-8">
 
+            {/* Page Header */}
+
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 
                 <div>
 
                     <h1 className="text-3xl font-bold text-white">
-
                         Expense Management
-
                     </h1>
 
                     <p className="mt-2 text-slate-400">
-
                         Track and manage all your expenses.
-
                     </p>
 
                 </div>
 
                 <button
+                    onClick={openCreateModal}
+                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 font-medium text-white transition hover:brightness-110"
+                >
 
-    onClick={openCreateModal}
+                    <Plus size={20} />
 
-    className="
-        flex
-        items-center
-        rounded-xl
-        bg-gradient-to-r
-        from-blue-600
-        to-purple-600
-        px-6
-        py-3
-        font-medium
-        text-white
-        transition
-        hover:brightness-110
-    "
+                    <span>Add Expense</span>
 
->
-
-    <Plus size={20} />
-
-    <span className="mr-2">
-        Add Expense
-    </span>
-
-</button>
+                </button>
 
             </div>
 
+            {/* Current Month Statistics */}
+
             <ExpenseCards expense={expenseList} />
 
+            {/* Current Month Expenses */}
+
             <ExpenseTable
-
                 expense={expenseList}
-
                 loading={loading}
-
                 onEdit={openEditModal}
-
                 onDelete={handleDeleteExpense}
-
             />
 
-            {
+            {/* Previous Month Expenses */}
 
-                isFormOpen && (
+            {!loading && (
 
-                    <ExpenseForm
+                <PreviousExpenses
+                    expense={previousExpenses}
+                    onEdit={openEditModal}
+                    onDelete={handleDeleteExpense}
+                />
 
-                        expense={selectedExpense}
+            )}
 
-                        onClose={closeModal}
+            {/* Expense Form */}
 
-                        onSubmit={
+            {isFormOpen && (
 
-                            selectedExpense
+                <ExpenseForm
+                    expense={selectedExpense}
+                    onClose={closeModal}
+                    onSubmit={
+                        selectedExpense
+                            ? handleUpdateExpense
+                            : handleCreateExpense
+                    }
+                />
 
-                                ? handleUpdateExpense
-
-                                : handleCreateExpense
-
-                        }
-
-                    />
-
-                )
-
-            }
+            )}
 
         </div>
 
