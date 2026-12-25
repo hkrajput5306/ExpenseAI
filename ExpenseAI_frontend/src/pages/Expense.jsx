@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { Plus } from "lucide-react";
 
 import {
-    getAllExpenses,
+    getCurrentMonthExpenses,
     createExpense,
     updateExpense,
     deleteExpense,
@@ -31,7 +31,7 @@ function Expense() {
 
             setLoading(true);
 
-            const data = await getAllExpenses();
+            const data = await getCurrentMonthExpenses();
 
             setExpenseList(data);
 

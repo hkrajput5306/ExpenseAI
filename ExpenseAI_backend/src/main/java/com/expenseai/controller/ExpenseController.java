@@ -21,13 +21,16 @@ public class ExpenseController {
 
     private final ExpenseService expenseService;
 
+
     @PostMapping
     public ResponseEntity<ApiResponse<ExpenseResponse>> addExpense(
             @Valid @RequestBody CreateExpenseRequest request,
             @AuthenticationPrincipal UserDetails userDetails) {
 
+
         ExpenseResponse response =
                 expenseService.addExpense(request, userDetails);
+
 
         return ResponseEntity.ok(
                 ApiResponse.<ExpenseResponse>builder()
@@ -38,12 +41,18 @@ public class ExpenseController {
         );
     }
 
+
+
+    // Complete expense history
+    // Used for reports and analytics
     @GetMapping
     public ResponseEntity<ApiResponse<List<ExpenseResponse>>> getAllExpenses(
             @AuthenticationPrincipal UserDetails userDetails) {
 
+
         List<ExpenseResponse> response =
                 expenseService.getAllExpenses(userDetails);
+
 
         return ResponseEntity.ok(
                 ApiResponse.<List<ExpenseResponse>>builder()
@@ -54,13 +63,39 @@ public class ExpenseController {
         );
     }
 
+
+
+    // Current month expenses
+    // Used for dashboard
+    @GetMapping("/current-month")
+    public ResponseEntity<ApiResponse<List<ExpenseResponse>>> getCurrentMonthExpenses(
+            @AuthenticationPrincipal UserDetails userDetails) {
+
+
+        List<ExpenseResponse> response =
+                expenseService.getCurrentMonthExpenses(userDetails);
+
+
+        return ResponseEntity.ok(
+                ApiResponse.<List<ExpenseResponse>>builder()
+                        .success(true)
+                        .message("Current month expenses fetched successfully.")
+                        .data(response)
+                        .build()
+        );
+    }
+
+
+
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<ExpenseResponse>> getExpenseById(
             @PathVariable Long id,
             @AuthenticationPrincipal UserDetails userDetails) {
 
+
         ExpenseResponse response =
                 expenseService.getExpenseById(id, userDetails);
+
 
         return ResponseEntity.ok(
                 ApiResponse.<ExpenseResponse>builder()
@@ -71,14 +106,18 @@ public class ExpenseController {
         );
     }
 
+
+
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<ExpenseResponse>> updateExpense(
             @PathVariable Long id,
             @Valid @RequestBody UpdateExpenseRequest request,
             @AuthenticationPrincipal UserDetails userDetails) {
 
+
         ExpenseResponse response =
                 expenseService.updateExpense(id, request, userDetails);
+
 
         return ResponseEntity.ok(
                 ApiResponse.<ExpenseResponse>builder()
@@ -89,12 +128,16 @@ public class ExpenseController {
         );
     }
 
+
+
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> deleteExpense(
             @PathVariable Long id,
             @AuthenticationPrincipal UserDetails userDetails) {
 
+
         expenseService.deleteExpense(id, userDetails);
+
 
         return ResponseEntity.ok(
                 ApiResponse.<Void>builder()
@@ -104,4 +147,5 @@ public class ExpenseController {
                         .build()
         );
     }
+
 }
